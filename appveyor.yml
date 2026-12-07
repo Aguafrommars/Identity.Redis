@@ -21,9 +21,9 @@ init:
 install:
     - ps: if ($isWindows) { Install-Product node '' }
     - cmd: pwsh .\dotnet-install.ps1 -Version 10.0.404 -InstallDir "C:\Program Files\dotnet"
-    - ps: dotnet tool install --global GitVersion.Tool --ignore-failed-sources
-    - ps: dotnet tool install --global dotnet-sonarscanner --ignore-failed-sources
-    - ps: dotnet gitversion --output buildserver
+    - cmd: dotnet tool install --global GitVersion.Tool --ignore-failed-sources
+    - cmd: dotnet tool install --global dotnet-sonarscanner --ignore-failed-sources
+    - cmd: dotnet gitversion --output buildserver
     - cmd: pwsh .\dotnet-install.ps1 -Version %dotnetsdk% -InstallDir "C:\Program Files\dotnet"
     - cmd: nuget install redis-64 -excludeversion
     - cmd: redis-64\tools\redis-server.exe --service-install
